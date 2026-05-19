@@ -6,6 +6,13 @@ All notable changes to this repository are documented here. Format follows
 
 ## [Unreleased]
 
+### Added
+
+- Checkpoint branches (`checkpoint-01-boilerplate` … `checkpoint-06-final`)
+  for lab-by-lab scaffolding — participants jump to any checkpoint to catch up.
+- `quizmaster` chat mode, `/quiz` prompt, and a 30-question bank in
+  `docs/workshop/quiz/` — an interactive trivia game over the workshop material.
+
 ## [1.0.0] - 2026-05-19
 
 ### Added

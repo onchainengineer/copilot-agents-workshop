@@ -99,6 +99,24 @@ Full guide: [`docs/workshop/checkpoints.md`](docs/workshop/checkpoints.md).
 | [05 — Orchestration](docs/workshop/05-orchestration.md) | Multi-agent handoffs |
 | [06 — Coding agent](docs/workshop/06-coding-agent.md) | The async Copilot coding agent |
 
+## Bonus — workshop quiz
+
+Test what you learned without leaving the editor. Select the **quizmaster**
+chat mode (or run `/quiz`) and play an interactive trivia game — you answer
+the agent directly in chat and it scores you, tracks your streak, and awards a
+rank from *Copilot Apprentice* to *Copilot Grandmaster*.
+
+- 30 questions, 5 categories, 3 difficulties
+- Question bank: [`docs/workshop/quiz/question-bank.md`](docs/workshop/quiz/question-bank.md)
+
+```text
+/quiz  →  category? Mixed  →  length? Standard (10)
+Quizmaster: Question 1 of 10 · Foundations · Easy
+Which file does Copilot load into every request?  A) … B) … C) … D) …
+You: B
+Quizmaster: 🎉 Correct! +10. Streak: 1. ...
+```
+
 ## Repository layout
 
 ```
