@@ -1,0 +1,22 @@
+# Code ownership. The Reviewer agent treats these owners as the standard
+# the change is reviewed against. Replace OWNER with real teams/handles.
+
+# Default owner for everything
+*                       @OWNER
+
+# The Copilot customization surface — the heart of this repo
+/.github/chatmodes/     @OWNER
+/.github/instructions/  @OWNER
+/.github/prompts/       @OWNER
+/.github/skills/        @OWNER
+/.github/copilot-instructions.md @OWNER
+/AGENTS.md              @OWNER
+
+# CI/CD changes need extra scrutiny
+/.github/workflows/     @OWNER
+
+# Deterministic tooling
+/scripts/               @OWNER
+
+# Workshop content
+/docs/                  @OWNER

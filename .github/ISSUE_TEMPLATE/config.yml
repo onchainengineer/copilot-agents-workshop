@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Workshop labs
+    url: https://github.com/OWNER/REPO/tree/main/docs/workshop
+    about: Working through the hands-on labs? Start here.
+  - name: Discussion
+    url: https://github.com/OWNER/REPO/discussions
+    about: Questions and open-ended ideas that are not yet a bug or feature request.

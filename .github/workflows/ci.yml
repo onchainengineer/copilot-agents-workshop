@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Least-privilege: this workflow only needs to read the repo.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-customizations:
+    name: Validate .github customization files
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate chatmodes / instructions / prompts / skills
+        run: node scripts/validate-customizations.mjs
+      - name: Check instruction-file context budget
+        run: python3 scripts/context-budget.py
+
+  typescript:
+    name: TypeScript stub
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: src/ts/package-lock.json
+      - working-directory: src/ts
+        run: npm ci || npm install
+      - working-directory: src/ts
+        run: npm test
+      - name: Coverage gate
+        run: node scripts/coverage-gate.mjs
+
+  python:
+    name: Python stub
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - working-directory: src/py
+        run: pip install -e ".[dev]"
+      - working-directory: src/py
+        run: pytest
+
+  commit-lint:
+    name: Conventional Commits
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Lint commit messages on this PR
+        run: |
+          git log --format=%s "origin/${{ github.base_ref }}..HEAD" \
+            | bash scripts/check-conventional-commits.sh -
