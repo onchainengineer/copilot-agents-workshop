@@ -1,0 +1,55 @@
+# Environment setup for the GitHub Copilot coding agent.
+#
+# The Copilot coding agent runs this BEFORE it starts working on an issue, so
+# its workspace has dependencies installed and tools available. The job MUST be
+# named exactly `copilot-setup-steps` for the agent to pick it up.
+#
+# Docs: https://docs.github.com/copilot/customizing-copilot/customizing-the-development-environment-for-copilot-coding-agent
+
+name: Copilot setup steps
+
+on:
+  workflow_dispatch:
+  # Run on changes to this file so you can verify setup still works.
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+permissions:
+  contents: read
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: src/ts/package-lock.json
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install TypeScript dependencies
+        working-directory: src/ts
+        run: npm ci || npm install
+
+      - name: Install Python dependencies
+        working-directory: src/py
+        run: pip install -e ".[dev]"
+
+      - name: Smoke-check the deterministic scripts
+        run: |
+          node scripts/validate-customizations.mjs
+          python3 scripts/context-budget.py

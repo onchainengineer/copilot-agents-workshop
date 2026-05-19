@@ -1,0 +1,30 @@
+{
+  // Model Context Protocol servers available to Copilot's agent mode in this
+  // workspace. MCP servers give agents extra tools (filesystem, GitHub, DBs).
+  //
+  // The entries below are commented-out examples — uncomment and configure
+  // the ones your workshop needs. `inputs` prompts for secrets so tokens are
+  // never written into this committed file.
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "github-token",
+      "description": "GitHub personal access token (repo scope)",
+      "password": true
+    }
+  ],
+  "servers": {
+    // GitHub MCP server — issues, PRs, code search as agent tools.
+    // "github": {
+    //   "command": "npx",
+    //   "args": ["-y", "@modelcontextprotocol/server-github"],
+    //   "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "${input:github-token}" }
+    // },
+
+    // Filesystem MCP server scoped to this repo.
+    // "filesystem": {
+    //   "command": "npx",
+    //   "args": ["-y", "@modelcontextprotocol/server-filesystem", "${workspaceFolder}"]
+    // }
+  }
+}

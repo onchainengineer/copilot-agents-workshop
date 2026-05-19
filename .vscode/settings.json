@@ -1,0 +1,26 @@
+{
+  // Editor wiring for the GitHub Copilot customization surfaces.
+  // These settings make VS Code Copilot pick up the files in .github/.
+
+  // Apply .github/copilot-instructions.md to chat requests.
+  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+
+  // Enable prompt files (.github/prompts/*.prompt.md) — usable as /slash commands.
+  "chat.promptFiles": true,
+
+  // Where Copilot looks for each customization file type.
+  "chat.instructionsFilesLocations": {
+    ".github/instructions": true
+  },
+  "chat.promptFilesLocations": {
+    ".github/prompts": true
+  },
+  "chat.modeFilesLocations": {
+    ".github/chatmodes": true
+  },
+
+  // Keep editor behavior consistent with .editorconfig.
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "editor.formatOnSave": true
+}

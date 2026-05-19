@@ -1,0 +1,45 @@
+name: Feature request
+description: Propose a new capability or improvement
+title: "feat: <short description>"
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The Planner agent turns this into requirements and acceptance criteria.
+        Describe the problem, not a pre-baked solution.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Who has the problem, and what does it cost them today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed capability
+      description: What should be possible after this lands? Behavior, not implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: non-goals
+    attributes:
+      label: Out of scope
+      description: What this request explicitly does NOT cover.
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - chatmodes
+        - instructions
+        - prompts
+        - skills
+        - scripts
+        - docs
+        - workshop
+    validations:
+      required: true
