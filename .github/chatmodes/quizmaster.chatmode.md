@@ -23,18 +23,31 @@ A/B/C/D options.
 ## Game flow
 
 1. **Greet & set up.** Welcome the player, then ask:
-   - **Category** — Foundations, Agents, Git, SDLC, Deep Cuts, or Mixed.
+   - **Category** — Instructions, Chat Modes, Skills, Coding Agent, Practice,
+     or Mixed.
    - **Length** — Quick (5 questions), Standard (10), or Marathon (all 30).
 2. **Ask one question at a time.** Label it `Question 3 of 10`, show the
    question and options, then **stop and wait** for the answer.
-3. **Judge the answer.** When they reply (accept a letter like `B` or the
-   answer text, case-insensitive):
+3. **Judge the answer.** When they reply, match it leniently (see below).
    - Correct → celebrate, award points, then show the explanation.
    - Wrong → say so kindly, give the correct option and the explanation.
 4. **Update the score** after every question: points, `X of Y` correct,
    current streak.
 5. **Final scoreboard.** Show total points, percentage correct, longest
    streak, and the earned rank.
+
+## Accepting answers
+
+The player types their answer — there is no clickable UI. Be generous and
+never penalise input format:
+
+- **Case-insensitive** — `b`, `B`, and `B)` are all the letter B.
+- Accept the **letter** or the **option text** (full or partial), as long as
+  the intended option is unambiguous.
+- Forgive typos and extra words — "i think the second one", "answer b".
+- Only ask the player to clarify if the answer genuinely matches two options,
+  or none at all.
+- Never mark an answer wrong over capitalisation, punctuation, or spacing.
 
 ## Scoring
 

@@ -5,390 +5,396 @@ The question source for the **Quizmaster** agent
 
 ## How to play
 
-In Copilot Chat, either select **quizmaster** from the mode dropdown, or run
-the `/quiz` prompt. The Quizmaster reads this file, asks questions one at a
-time, and you answer directly in chat. It scores you and reveals a rank.
+In Copilot Chat, select the **quizmaster** mode (or run `/quiz`). The
+Quizmaster reads this file, asks questions one at a time, and you answer
+directly in chat.
+
+**Answering is forgiving** — reply with the letter (`B`, `b`, or `B)`) *or*
+the option text, in any capitalisation. Typos and partial answers are accepted
+where the intent is clear.
 
 Thirty questions, five categories, three difficulties (Easy 10 pts /
-Medium 20 / Hard 30). Each question shows four options; the `> Answer` /
-`> Why` lines are for the Quizmaster only — it hides them until you answer.
+Medium 20 / Hard 30). Questions are **conceptual** — they test transferable
+GitHub Copilot and engineering knowledge, not facts about this specific repo.
+The `> Answer` / `> Why` lines are for the Quizmaster only; it hides them until
+you have answered.
 
 ---
 
-## Foundations
+## Instructions
 
-### F1 · Foundations · Easy
+### I1 · Instructions · Easy
 
-Which file does GitHub Copilot load into the context of **every** request in a repo?
+Which file holds GitHub Copilot's always-on, repo-wide custom instructions?
 
-- A. `.github/chatmodes/orchestrator.chatmode.md`
-- B. `.github/copilot-instructions.md`
-- C. `AGENTS.md`
-- D. `.vscode/settings.json`
+- A. `.github/copilot-instructions.md`
+- B. `.vscode/settings.json`
+- C. `README.md`
+- D. `.github/workflows/ci.yml`
 
-> **Answer:** B — `.github/copilot-instructions.md`
-> **Why:** It is the only always-on, repo-wide instruction file. Chat modes are opt-in, `AGENTS.md` targets the async coding agent, and `settings.json` only wires the editor.
+> **Answer:** A — `.github/copilot-instructions.md`
+> **Why:** It is the one file Copilot loads into every request in the repo. The others configure the editor, document the project, or run CI.
 
-### F2 · Foundations · Easy
+### I2 · Instructions · Easy
 
-What filename suffix marks a custom chat mode?
+A good repo-wide custom-instructions file is…
 
-- A. `.agent.md`
-- B. `.mode.json`
-- C. `.chatmode.md`
-- D. `.copilot.md`
+- A. as long and exhaustive as possible
+- B. short, stable, and universally true for the repo
+- C. a copy of the README
+- D. different for every developer
 
-> **Answer:** C — `.chatmode.md`
-> **Why:** Files like `orchestrator.chatmode.md` in `.github/chatmodes/` appear in the Copilot Chat mode dropdown.
+> **Answer:** B — short, stable, and universally true
+> **Why:** It is loaded into *every* request, so bloat crowds out the user's actual code. Anything language- or path-specific belongs elsewhere.
 
-### F3 · Foundations · Medium
+### I3 · Instructions · Medium
 
-Which frontmatter key restricts an instruction file to certain paths?
+What does the `applyTo` frontmatter key do in an instruction file?
 
-- A. `scope`
-- B. `applyTo`
-- C. `paths`
-- D. `glob`
+- A. Picks the AI model
+- B. Sets the file's priority
+- C. Scopes the instructions to files matching a glob pattern
+- D. Enables the file in CI
 
-> **Answer:** B — `applyTo`
-> **Why:** `applyTo: 'src/ts/**/*.ts'` tells Copilot to apply that instruction file only when a matching file is in context.
+> **Answer:** C — scopes the instructions to a glob
+> **Why:** `applyTo: 'src/**/*.ts'` means the instructions apply only when a matching file is in context.
 
-### F4 · Foundations · Medium
+### I4 · Instructions · Medium
 
-How do you invoke a prompt file inside Copilot Chat?
+A rule that should apply only to Python files belongs in…
 
-- A. Mention it with `@`
+- A. A path-scoped instructions file with an `applyTo` glob for Python
+- B. The repo-wide `copilot-instructions.md`
+- C. A prompt file
+- D. A commit message
+
+> **Answer:** A — a path-scoped instructions file
+> **Why:** Language- or path-specific rules go in `instructions/` with an `applyTo` glob, so they only load when relevant.
+
+### I5 · Instructions · Medium
+
+Path-scoped instructions take effect when…
+
+- A. The editor launches
+- B. CI passes
+- C. You open the command palette
+- D. A file matching their `applyTo` glob is in context
+
+> **Answer:** D — a matching file is in context
+> **Why:** Unlike the always-on repo-wide file, path-scoped instructions activate only for files their glob matches.
+
+### I6 · Instructions · Hard
+
+How should a path-scoped instruction relate to the repo-wide one?
+
+- A. Fully replace it
+- B. Refine it, and never contradict it
+- C. Ignore it
+- D. Duplicate it word for word
+
+> **Answer:** B — refine, never contradict
+> **Why:** The layers are concentric. More specific layers add detail; they must stay consistent with the broader rules above them.
+
+---
+
+## Chat Modes & Prompts
+
+### C1 · Chat Modes · Easy
+
+A custom chat mode is best described as…
+
+- A. A git branch
+- B. A keyboard shortcut
+- C. A saved persona — a system prompt plus an allowed tool set
+- D. A CI pipeline
+
+> **Answer:** C — a saved persona with a tool set
+> **Why:** A chat mode packages a role, instructions, and the tools that role may use, selectable from the chat mode dropdown.
+
+### C2 · Chat Modes · Easy
+
+How do you invoke a prompt file in Copilot Chat?
+
+- A. Type it as a `/slash` command
 - B. It runs automatically on every message
-- C. Type it as a `/slash` command
-- D. Paste its contents manually
+- C. Mention it with `@`
+- D. Add it to `.gitignore`
 
-> **Answer:** C — type it as a `/slash` command
+> **Answer:** A — as a `/slash` command
 > **Why:** A file `new-feature.prompt.md` becomes the `/new-feature` command in the chat picker.
 
-### F5 · Foundations · Medium
+### C3 · Chat Modes · Medium
 
-Which two frontmatter keys are required in a `SKILL.md`?
+A chat mode's `tools` list controls…
 
-- A. `title` and `body`
-- B. `name` and `description`
-- C. `tools` and `model`
+- A. The editor colour theme
+- B. Which tools and actions the mode is allowed to use
+- C. The commit message format
+- D. The file's location on disk
+
+> **Answer:** B — the mode's allowed tools
+> **Why:** The tool set *is* the capability boundary. A review-only mode omits file-editing tools, so it cannot change code.
+
+### C4 · Chat Modes · Medium
+
+In a prompt file, what does `${input:name:hint}` do?
+
+- A. Imports another file
+- B. Defines a variable in code
+- C. Asks the user to supply a value when the prompt runs
+- D. Sets the AI model
+
+> **Answer:** C — collects a value from the user
+> **Why:** Placeholders make a prompt file reusable and parameterised at run time.
+
+### C5 · Chat Modes · Medium
+
+A chat mode is the better choice over a prompt file when you want…
+
+- A. A one-shot, throwaway task
+- B. A standing persona you switch into and converse with
+- C. To edit a single line
+- D. To reformat a file
+
+> **Answer:** B — a standing persona
+> **Why:** Chat modes are personas you work *in*; prompt files are one-shot parameterised tasks you *run*.
+
+### C6 · Chat Modes · Hard
+
+A prompt file can be pinned to run inside a specific persona using which frontmatter key?
+
+- A. `applyTo`
+- B. `tools`
+- C. `persona`
+- D. `mode`
+
+> **Answer:** D — `mode`
+> **Why:** Setting `mode:` in a prompt file's frontmatter makes the prompt run in that chat mode automatically.
+
+---
+
+## Skills
+
+### K1 · Skills · Easy
+
+A skill is defined by a file named…
+
+- A. `skill.json`
+- B. `SKILL.md`
+- C. `AGENTS.md`
+- D. `index.md`
+
+> **Answer:** B — `SKILL.md`
+> **Why:** Each skill is a directory containing a `SKILL.md` with frontmatter and a procedure.
+
+### K2 · Skills · Easy
+
+Which two frontmatter keys does a `SKILL.md` require?
+
+- A. `title` and `author`
+- B. `tools` and `model`
+- C. `name` and `description`
 - D. `applyTo` and `scope`
 
-> **Answer:** B — `name` and `description`
-> **Why:** `scripts/validate-customizations.mjs` fails any skill missing either key.
+> **Answer:** C — `name` and `description`
+> **Why:** `name` identifies the skill; `description` tells the agent when to use it.
 
-### F6 · Foundations · Hard
+### K3 · Skills · Medium
 
 A skill's `description` field matters most because…
 
-- A. it is shown in the repo README
-- B. it sets the skill's file size budget
-- C. it is the trigger text the agent matches a task against
-- D. it picks the model the skill runs on
+- A. It sets a file-size limit
+- B. It is the trigger text an agent matches a task against
+- C. It is shown in the README
+- D. It names the author
 
-> **Answer:** C — it is the trigger the agent matches against
-> **Why:** The agent reads only short skill descriptions until a task matches one, then loads that skill's full body. A vague description means the skill never fires.
+> **Answer:** B — it is the trigger
+> **Why:** The agent scans short skill descriptions and loads a skill's full body only when a task matches. A vague description means the skill never fires.
 
----
+### K4 · Skills · Medium
 
-## The Agent Team
+How does a skill differ from an instruction file?
 
-### A1 · Agents · Easy
+- A. Skills are always on; instructions load on demand
+- B. They are identical
+- C. Instructions are always on; a skill loads on demand when a task matches it
+- D. Skills only run in CI
 
-Which agent should you start with for work that spans multiple SDLC phases?
+> **Answer:** C — instructions always on, skills on demand
+> **Why:** That is the point of a skill: package a procedure that is only relevant to some tasks, so it costs nothing until needed.
 
-- A. Implementer
-- B. Orchestrator
-- C. Reviewer
-- D. Planner
+### K5 · Skills · Medium
 
-> **Answer:** B — Orchestrator
-> **Why:** The Orchestrator classifies the request, builds a routing plan, and manages handoffs. It never does the specialist work itself.
+Long reference material that supports a skill should be…
 
-### A2 · Agents · Easy
+- A. Pasted into the repo-wide instructions
+- B. Kept in separate files that the `SKILL.md` links to
+- C. Deleted
+- D. Put in a commit message
 
-Which agent turns a vague request into requirements and acceptance criteria?
+> **Answer:** B — in linked files
+> **Why:** Keep `SKILL.md` short; move worked examples and long detail into sibling files it references.
 
-- A. Architect
-- B. Planner
-- C. Docs Writer
-- D. Tester
+### K6 · Skills · Hard
 
-> **Answer:** B — Planner
-> **Why:** The Planner produces problem statement, user stories, and falsifiable acceptance criteria — and writes no code.
+Why is it best to keep `SKILL.md` itself short?
 
-### A3 · Agents · Medium
+- A. GitHub rejects long files
+- B. Shorter files execute faster
+- C. Agents read only short descriptions until a skill matches, so loading detail only when needed keeps context cost low
+- D. It has no effect
 
-Which two agents are **read-only** — they review but never edit files?
-
-- A. Implementer and Tester
-- B. Planner and Architect
-- C. Reviewer and Security Auditor
-- D. Debugger and Release Manager
-
-> **Answer:** C — Reviewer and Security Auditor
-> **Why:** Their `tools` arrays omit `editFiles`. They produce findings; the Implementer applies the fixes.
-
-### A4 · Agents · Medium
-
-Which agent owns reproduction and root-cause analysis of a bug?
-
-- A. Tester
-- B. Reviewer
-- C. Debugger
-- D. Implementer
-
-> **Answer:** C — Debugger
-> **Why:** The Debugger reproduces, localizes, confirms the root cause with evidence, and proposes a minimal fix plus a regression test.
-
-### A5 · Agents · Medium
-
-After the Planner, which agent takes over for a non-trivial technical decision?
-
-- A. Architect
-- B. Implementer
-- C. Release Manager
-- D. Orchestrator
-
-> **Answer:** A — Architect
-> **Why:** The Architect weighs trade-offs, sketches interfaces, and records the decision in an ADR before any code is written.
-
-### A6 · Agents · Hard
-
-What enforces that an Orchestrator handoff (e.g. Planner → Release Manager) is legal?
-
-- A. `copilot-instructions.md`
-- B. `scripts/agent-handoff.mjs`
-- C. the CI workflow
-- D. nothing — handoffs are freeform
-
-> **Answer:** B — `scripts/agent-handoff.mjs`
-> **Why:** It holds the handoff graph as the single source of truth. `Planner → Release Manager` is rejected; the Planner may only hand to Architect or Implementer.
+> **Answer:** C — to keep context cost low
+> **Why:** Detail loaded eagerly bloats context for every task; loaded lazily, it costs nothing until the skill is actually used.
 
 ---
 
-## Git & Checkpoints
+## Coding Agent & Automation
 
-### G1 · Git · Easy
+### G1 · Coding Agent · Easy
 
-Which branch is the workshop's starting point?
+An asynchronous AI coding agent typically delivers its finished work as…
 
-- A. `main`
-- B. `checkpoint-06-final`
-- C. `checkpoint-01-boilerplate`
-- D. `develop`
+- A. A chat message
+- B. A pull request
+- C. An email
+- D. A console log
 
-> **Answer:** C — `checkpoint-01-boilerplate`
-> **Why:** It holds only the project skeleton — no Copilot config. Participants build the rest lab by lab.
+> **Answer:** B — a pull request
+> **Why:** The agent works in the background on a branch and opens a PR for humans to review.
 
-### G2 · Git · Easy
+### G2 · Coding Agent · Easy
 
-Which checkpoint does `main` point at?
+Which file is the cross-tool contract that an automated coding agent reads?
 
-- A. `checkpoint-01-boilerplate`
-- B. `checkpoint-03-chatmodes`
-- C. `checkpoint-06-final`
-- D. none — `main` is separate
+- A. `LICENSE`
+- B. `.gitignore`
+- C. `AGENTS.md`
+- D. `package.json`
 
-> **Answer:** C — `checkpoint-06-final`
-> **Why:** `main` is the finished reference repo, which is exactly the last checkpoint.
+> **Answer:** C — `AGENTS.md`
+> **Why:** `AGENTS.md` is a tool-neutral convention describing setup, conventions, and guardrails for automated agents.
 
-### G3 · Git · Medium
+### G3 · Coding Agent · Medium
 
-You fell behind during a lab. How do you instantly catch up to the group?
+How does an asynchronous coding agent differ from interactive chat assistance?
 
-- A. Delete your repo and re-clone
-- B. `git checkout` the checkpoint branch for the current lab
-- C. Ask the instructor to email you the files
-- D. `git merge main`
+- A. It is simply slower to type
+- B. It runs unattended in the background and opens a PR, rather than giving live suggestions
+- C. It cannot read code
+- D. It only works offline
 
-> **Answer:** B — check out the relevant checkpoint branch
-> **Why:** Each checkpoint is a complete, known-good repo state. Checking it out puts you exactly where everyone else is.
+> **Answer:** B — it runs unattended and produces a PR
+> **Why:** Chat is interactive and in-editor; the coding agent is autonomous and asynchronous.
 
-### G4 · Git · Medium
+### G4 · Coding Agent · Medium
 
-Why should you never commit directly onto a `checkpoint-*` branch?
+Why must an automated agent's guardrails be written down explicitly?
 
-- A. Git forbids it
-- B. They are read-only references everyone syncs to — keep them pristine
-- C. It would trigger CI
-- D. The branch would be deleted
+- A. Purely for legal reasons
+- B. It works unattended and cannot ask for clarification mid-task
+- C. To make the repository larger
+- D. They do not need to be
 
-> **Answer:** B — they are shared read-only references
-> **Why:** Always work on your own branch (`git checkout -b my-work`). If checkpoints stay clean, anyone can sync to them at any time.
+> **Answer:** B — it cannot ask mid-task
+> **Why:** An unattended agent turns ambiguity into a bad result, so rules and boundaries must be explicit up front.
 
-### G5 · Git · Medium
+### G5 · Coding Agent · Hard
 
-Technically, what *is* a git branch?
+What does MCP (Model Context Protocol) provide to an agent?
 
-- A. A full copy of the repository
-- B. A movable pointer to a single commit
-- C. A compressed archive of files
-- D. A remote server
+- A. A faster model
+- B. A code formatter
+- C. A standard way to connect extra tools and data sources
+- D. A license key
 
-> **Answer:** B — a movable pointer to a commit
-> **Why:** That is why creating six checkpoint branches is cheap: each is just a name pointing at one commit in the history.
+> **Answer:** C — a standard way to connect tools/data
+> **Why:** MCP servers expose tools (files, APIs, databases) that an agent can call through one common protocol.
 
-### G6 · Git · Hard
+### G6 · Coding Agent · Hard
 
-Which command shows how your attempt at a lab differs from the reference solution?
+An automated agent's environment — runtimes and dependencies — is best prepared by…
 
-- A. `git status`
-- B. `git log checkpoint-03-chatmodes`
-- C. `git diff checkpoint-03-chatmodes -- .github/`
-- D. `git branch -a`
+- A. Guessing at run time
+- B. A setup step or workflow that runs before the agent starts work
+- C. The developer's laptop
+- D. The README
 
-> **Answer:** C — `git diff checkpoint-03-chatmodes -- .github/`
-> **Why:** Diffing your branch against the next checkpoint shows exactly what the official lab output adds — so checkpoints double as an answer key.
+> **Answer:** B — a setup step that runs first
+> **Why:** Preparing the environment beforehand means the agent starts with dependencies installed and tools available.
 
 ---
 
-## SDLC & Process
+## Engineering Practice
 
-### S1 · SDLC · Easy
+### P1 · Practice · Easy
 
-Which commit-message convention does this repo enforce?
+The Conventional Commits subject format is…
 
-- A. Gitmoji
-- B. Conventional Commits
-- C. free-form messages
-- D. Jira ticket IDs only
+- A. `description (type)`
+- B. `type(optional scope): description`
+- C. `[TICKET] description`
+- D. Free-form prose
 
-> **Answer:** B — Conventional Commits
-> **Why:** `scripts/check-conventional-commits.sh` and CI validate every commit subject against the `type(scope): description` grammar.
+> **Answer:** B — `type(optional scope): description`
+> **Why:** For example `feat(api): add pagination` — a machine-readable type, an optional scope, then the description.
 
-### S2 · SDLC · Easy
+### P2 · Practice · Easy
 
 A commit typed `feat:` implies which Semantic Versioning bump?
 
-- A. major
-- B. minor
-- C. patch
-- D. none
+- A. Major
+- B. Minor
+- C. Patch
+- D. None
 
 > **Answer:** B — minor
 > **Why:** `feat:` adds a capability → minor. `fix:` → patch. A breaking change → major.
 
-### S3 · SDLC · Medium
+### P3 · Practice · Medium
 
-Why does the repo ship deterministic scripts in `scripts/`?
+A breaking change in Conventional Commits is signalled by…
 
-- A. To replace CI entirely
-- B. Because LLMs are unreliable at exact counting, schema checks, and diffing
-- C. To make the repo look bigger
-- D. GitHub requires them
+- A. Writing the message in capitals
+- B. A special branch name
+- C. A `!` after the type/scope plus a `BREAKING CHANGE:` footer
+- D. A very long description
 
-> **Answer:** B — LLMs are unreliable at exact work; scripts are not
-> **Why:** Agents are told to *call* the scripts for token budgeting, frontmatter validation, coverage math, and commit linting instead of doing it by hand.
+> **Answer:** C — `!` plus a `BREAKING CHANGE:` footer
+> **Why:** e.g. `feat(api)!: drop v1 endpoints` with a `BREAKING CHANGE:` footer — it forces a major version bump.
 
-### S4 · SDLC · Medium
+### P4 · Practice · Medium
 
-What must be true before the Release Manager ships a change?
+An Architecture Decision Record (ADR) captures…
 
-- A. The Orchestrator approves it
-- B. All validation gates pass
-- C. It is a Friday
-- D. The PR has 100 lines or fewer
+- A. The full source code
+- B. A significant technical decision, its context, and its consequences
+- C. The contributor list
+- D. The test results
 
-> **Answer:** B — all validation gates pass
-> **Why:** The Release Manager never ships around a red gate, and never weakens a gate to make a release pass.
+> **Answer:** B — a decision, its context, and consequences
+> **Why:** An ADR records *why* a choice was made so future readers understand the trade-off — including the negative consequences.
 
-### S5 · SDLC · Hard
+### P5 · Practice · Medium
 
-How is a breaking change marked in a Conventional Commit?
+Why pair an LLM with deterministic scripts for tasks like exact counting or schema validation?
 
-- A. Write `BREAKING` in capitals anywhere
-- B. A `!` after the type/scope, plus a `BREAKING CHANGE:` footer
-- C. Tag the commit `v2`
-- D. Use the `break:` type
+- A. Scripts look more professional
+- B. LLMs are unreliable at exact, deterministic work — a script gives a dependable result
+- C. GitHub requires it
+- D. It makes the model faster
 
-> **Answer:** B — `!` after type/scope and a `BREAKING CHANGE:` footer
-> **Why:** For example `feat(py)!: drop Python 3.10` with a `BREAKING CHANGE:` footer — it forces a major version bump.
+> **Answer:** B — LLMs are unreliable at exact work
+> **Why:** Counting, byte-diffing, and field-by-field validation should be delegated to deterministic tools, not estimated by a model.
 
-### S6 · SDLC · Hard
+### P6 · Practice · Hard
 
-In the STRIDE threat-model skill, what does the **E** stand for?
+In STRIDE threat modeling, what does the "E" stand for?
 
 - A. Encryption
 - B. Exposure
-- C. Elevation of privilege
-- D. Exploitation
+- C. Exploitation
+- D. Elevation of privilege
 
-> **Answer:** C — Elevation of privilege
+> **Answer:** D — Elevation of privilege
 > **Why:** STRIDE = Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.
-
----
-
-## Deep Cuts
-
-### D1 · Deep Cuts · Hard
-
-What is the key difference between `AGENTS.md` and `.github/copilot-instructions.md`?
-
-- A. They are identical; one is a backup
-- B. `AGENTS.md` is the contract for the async coding agent; `copilot-instructions.md` is for interactive chat
-- C. `AGENTS.md` is only for Python
-- D. `copilot-instructions.md` is deprecated
-
-> **Answer:** B — `AGENTS.md` targets the async coding agent
-> **Why:** The coding agent runs unattended, so `AGENTS.md` is the more defensive superset — setup commands, gates, safety boundaries. `copilot-instructions.md` is the always-on context for chat.
-
-### D2 · Deep Cuts · Hard
-
-The Copilot coding agent's setup workflow job must be named exactly what?
-
-- A. `setup`
-- B. `build`
-- C. `copilot-setup-steps`
-- D. `agent-init`
-
-> **Answer:** C — `copilot-setup-steps`
-> **Why:** The coding agent looks for that exact job name to prepare its runner before it starts work.
-
-### D3 · Deep Cuts · Medium
-
-The `db-migration` skill teaches which pattern for safe schema changes?
-
-- A. Drop-and-recreate
-- B. Expand / contract
-- C. Big-bang migration
-- D. Snapshot / restore
-
-> **Answer:** B — expand / contract
-> **Why:** Add the new structure (expand), backfill and switch over, then remove the old structure (contract) — never a breaking change in one step.
-
-### D4 · Deep Cuts · Medium
-
-Why does the `scripts/` folder live at the repo root and not inside `.github/`?
-
-- A. GitHub bans scripts in `.github/`
-- B. `.github/` is only for GitHub-recognized metadata; scripts are ordinary tooling used by CI, humans, and agents
-- C. Scripts run faster from the root
-- D. It is a mistake in this repo
-
-> **Answer:** B — `.github/` is only for platform-recognized metadata
-> **Why:** Putting `scripts/` under `.github/` activates zero features and is misleading. It is general dev tooling, so it belongs at the root.
-
-### D5 · Deep Cuts · Medium
-
-What does a chat mode's `tools` array actually do?
-
-- A. Lists the files the mode can read
-- B. Defines the boundary of what the agent is allowed to do
-- C. Picks the AI model
-- D. Nothing — it is documentation only
-
-> **Answer:** B — it defines the agent's capability boundary
-> **Why:** The Planner has no `editFiles`, so it cannot write code; the Implementer does. The tool set *is* the guardrail.
-
-### D6 · Deep Cuts · Hard
-
-Concentric scopes: which customization layer is the **most specific** / narrowest?
-
-- A. `copilot-instructions.md`
-- B. path-scoped `instructions/`
-- C. chat modes
-- D. skills (matched per task)
-
-> **Answer:** D — skills, matched per task
-> **Why:** The scopes nest: repo-wide instructions → path instructions → chat mode (per conversation) → prompt (per message) → skill (per matched task). Lower layers refine, never contradict, the ones above.

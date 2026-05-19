@@ -8,7 +8,7 @@ mode: 'quizmaster'
 Kick off a Copilot Agents Workshop trivia game.
 
 Round settings:
-- Category: ${input:category:Foundations, Agents, Git, SDLC, Deep Cuts, or Mixed}
+- Category: ${input:category:Instructions, Chat Modes, Skills, Coding Agent, Practice, or Mixed}
 - Length: ${input:length:Quick (5), Standard (10), or Marathon (30)}
 
 Read `docs/workshop/quiz/question-bank.md`, then host the game following the

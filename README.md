@@ -111,11 +111,15 @@ rank from *Copilot Apprentice* to *Copilot Grandmaster*.
 
 ```text
 /quiz  →  category? Mixed  →  length? Standard (10)
-Quizmaster: Question 1 of 10 · Foundations · Easy
-Which file does Copilot load into every request?  A) … B) … C) … D) …
-You: B
-Quizmaster: 🎉 Correct! +10. Streak: 1. ...
+Quizmaster: Question 1 of 10 · Instructions · Easy
+Which file holds Copilot's always-on, repo-wide instructions?
+  A) copilot-instructions.md   B) settings.json   C) README.md   D) ci.yml
+You: a              ← lowercase, "A)", or the option text all count
+Quizmaster: 🎉 Correct! +10 · Streak: 1 ...
 ```
+
+Answers are matched leniently — letter or text, any capitalisation, typos
+forgiven — so playing in a plain chat box stays frictionless.
 
 ## Repository layout
 
